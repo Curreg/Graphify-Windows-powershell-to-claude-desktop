@@ -1,7 +1,7 @@
 [README.md](https://github.com/user-attachments/files/35768513/README.md)
 <div align="center">
 
-# Graphify PowerShell to Claude Desktop
+# Install Graphify PowerShell ke Claude Desktop
 
 **Workflow lokal 0 token untuk menghubungkan peta kode & catatan project ke Claude Desktop (Free Plan) lewat MCP.**
 
@@ -33,26 +33,7 @@ Gunakan tautan cepat di bawah untuk membuka langsung tampilan interaktif (lengka
 
 Alih-alih mengunggah seluruh folder kode atau mengulang riwayat chat yang panjang (yang cepat menghabiskan limit pesan Claude Free Plan), `graphify` memetakan struktur folder lokal menjadi node dan relasi ringan:
 
-```text
-+-----------------------------------------------------------------------+
-|  1. LOKAL (WINDOWS POWERSHELL — GRATIS / 0 TOKEN)                     |
-|                                                                       |
-|  [Folder Project: .py / progress.md]                                  |
-|          |                                                            |
-|          v   jalankan: graphify update .                              |
-|  [graphify-out/]                                                      |
-|     |-- graph.json  ---> Peta relasi ringan untuk dibaca Claude       |
-|     |-- graph.html  ---> Peta visual interaktif (buka di browser)     |
-+-----------------------------------------------------------------------+
-          |
-          v   jembatan lokal: graphify-mcp.exe (Status: Running)
-+-----------------------------------------------------------------------+
-|  2. CLAUDE DESKTOP (FREE PLAN — HEMAT KUOTA)                          |
-|                                                                       |
-|  Chat Baru (+ New) ---> Query spesifik ke graph.json ---> Edit Kode   |
-|  Chat Panjang      ---> Rangkum ke progress.md ---> Scan ulang lokal  |
-+-----------------------------------------------------------------------+
-```
+<img width="2752" height="1536" alt="Gemini_Generated_Image_aox195aox195aox1" src="https://github.com/user-attachments/assets/ffd09196-55ec-49bb-8a9b-3fc6f5756ec5" />
 
 ---
 
@@ -89,16 +70,8 @@ Di dalam file HTML, seluruh perintah dibagi menjadi dua warna agar tidak tertuka
 ---
 
 ## Struktur Repository
+<img width="1934" height="1086" alt="Gemini_Generated_Image_aox195aox195aox1 (1)" src="https://github.com/user-attachments/assets/67ebc4d2-0ebc-460f-9e0c-f62bc1d99d26" />
 
-```text
-Cheatsheet-Graphify/
-├── install.html    # Halaman interaktif panduan instalasi dari nol
-├── panduan.html    # Halaman interaktif panduan penggunaan, prompt & troubleshooting
-├── README.md       # Dokumentasi utama repository
-└── LICENSE         # Lisensi MIT
-```
-
----
 
 ## Credit & License
 
