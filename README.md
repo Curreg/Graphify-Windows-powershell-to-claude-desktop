@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35768513/README.md)
 <div align="center">
 
 # Install Graphify PowerShell ke Claude Desktop
