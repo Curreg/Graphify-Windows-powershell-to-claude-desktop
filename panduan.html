@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panduan Pakai — graphify powershell to claude desktop</title>
+<style>
+  :root {
+    --bg: #0b0b0f;
+    --surface: #13131a;
+    --border: #242433;
+    --text: #e4e4ec;
+    --muted: #8b8b9e;
+    --purple: #a855f7;
+    --purple-dim: rgba(168, 85, 247, 0.14);
+    --cyan: #38bdf8;
+    --yellow: #facc15;
+    --green: #4ade80;
+    --red: #f87171;
+    --grey-card: #18181b;
+    --grey-border: #3f3f46;
+    --grey-text: #d4d4d8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.6;
+    padding: 32px 20px 64px;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    font-size: 12px;
+    color: var(--purple);
+    background: var(--purple-dim);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.03em;
+  }
+
+  .nav-links { display: flex; gap: 8px; }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    font-family: monospace;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.15s ease;
+  }
+
+  .nav-links a.active, .nav-links a:hover {
+    color: #fff;
+    border-color: var(--purple);
+    background: var(--purple-dim);
+  }
+
+  header { margin-bottom: 32px; }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .subtitle { color: var(--muted); font-size: 14.5px; }
+
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .legend-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dot-ps {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--cyan));
+    flex-shrink: 0;
+  }
+
+  .dot-claude {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #71717a;
+    flex-shrink: 0;
+  }
+
+  section { margin-bottom: 38px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  h2 { font-size: 19px; font-weight: 600; }
+
+  .tag-ps {
+    font-family: monospace; font-size: 11px; font-weight: 700;
+    color: var(--cyan); background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 8px; border-radius: 5px;
+  }
+
+  .tag-claude {
+    font-family: monospace; font-size: 11px; font-weight: 700;
+    color: #a1a1aa; background: rgba(161, 161, 170, 0.12);
+    border: 1px solid rgba(161, 161, 170, 0.3);
+    padding: 2px 8px; border-radius: 5px;
+  }
+
+  .desc { color: var(--muted); font-size: 13.5px; margin-bottom: 14px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+
+  .card.ps-card { border-left: 3px solid var(--purple); }
+  .card.claude-card {
+    background: var(--grey-card);
+    border: 1px solid var(--grey-border);
+    border-left: 3px solid #71717a;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .ps-card .card-top { color: #e9d5ff; background: rgba(168, 85, 247, 0.06); }
+  .claude-card .card-top { color: #a1a1aa; background: rgba(255, 255, 255, 0.02); }
+
+  .card-note {
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .copy-btn {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    font-family: monospace;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .copy-btn:hover { background: var(--purple-dim); border-color: var(--purple); color: #fff; }
+  .copy-btn.copied { background: rgba(74, 222, 128, 0.16); border-color: var(--green); color: var(--green); }
+
+  pre {
+    padding: 14px;
+    overflow-x: auto;
+    font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .c-comment { color: #9ca3af; font-style: italic; }
+  .c-cmd { color: var(--yellow); font-weight: 600; }
+  .c-sub { color: var(--cyan); }
+  .c-str { color: var(--green); }
+  .c-flag { color: var(--purple); }
+  .c-var { color: #f472b6; }
+
+  .claude-pre { color: var(--grey-text); white-space: pre-wrap; word-break: break-word; }
+
+  .claude-placeholder {
+    color: #d4d4d8;
+    background: rgba(255, 255, 255, 0.09);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .step-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 13px;
+  }
+
+  .step-num {
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--purple);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .step-pill strong { display: block; margin-bottom: 4px; font-size: 14px; }
+  .step-pill span { color: var(--muted); }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .rule-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .rule-box.dont { border-top: 3px solid var(--red); }
+  .rule-box.do { border-top: 3px solid var(--green); }
+
+  .rule-box h3 { font-size: 13.5px; margin-bottom: 10px; font-family: monospace; }
+  .rule-box.dont h3 { color: var(--red); }
+  .rule-box.do h3 { color: var(--green); }
+
+  .rule-box ul { list-style: none; font-size: 13px; color: var(--muted); }
+  .rule-box li { margin-bottom: 8px; padding-left: 16px; position: relative; }
+  .rule-box.dont li::before { content: "✕"; color: var(--red); position: absolute; left: 0; font-weight: bold; }
+  .rule-box.do li::before { content: "✓"; color: var(--green); position: absolute; left: 0; font-weight: bold; }
+
+  code.inline {
+    font-family: monospace;
+    background: rgba(255, 255, 255, 0.07);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--text);
+    font-size: 12px;
+  }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-family: monospace;
+  }
+
+  footer a { color: var(--purple); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav>
+    <span class="brand">graphify powershell to claude desktop</span>
+    <div class="nav-links">
+      <a href="install.html">1. Install</a>
+      <a href="panduan.html" class="active">2. Panduan Pakai</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Panduan Pakai Graphify + Claude Desktop</h1>
+    <p class="subtitle">Biar Claude Desktop Free Plan gak boros kuota saat baca project besar atau ngelanjutin chat yang udah kepanjangan.</p>
+    <div class="legend">
+      <div class="legend-item">
+        <span class="dot-ps"></span>
+        <div><strong>Blok Berwarna</strong><br><span style="color:var(--muted)">Ketik di Windows PowerShell (Gratis / 0 Kuota)</span></div>
+      </div>
+      <div class="legend-item">
+        <span class="dot-claude"></span>
+        <div><strong>Blok Abu-Abu (Grey)</strong><br><span style="color:var(--muted)">Copy-paste ke kotak chat Claude Desktop</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: WORKFLOW -->
+  <section>
+    <div class="section-header">
+      <h2>1. Alur Kerja Dari Nol Sampai Chat Baru</h2>
+      <span class="tag-ps">WAJIB URUT</span>
+    </div>
+    <p class="desc">Ikuti 4 langkah ini tiap kali mulai project baru atau mau pindah ke chat baru biar konteksnya nyambung otomatis.</p>
+
+    <div class="steps-grid">
+      <div class="step-pill">
+        <span class="step-num">LANGKAH 1 • FOLDER</span>
+        <strong>Siapin 1 Folder = 1 Project</strong>
+        <span>Taruh file kodingan (<code class="inline">.py</code>) atau catatan (<code class="inline">.md</code>) di dalam 1 folder khusus.</span>
+      </div>
+      <div class="step-pill">
+        <span class="step-num">LANGKAH 2 • SCAN LOKAL</span>
+        <strong>Bikin Peta Pakai PowerShell</strong>
+        <span>Masuk ke foldernya pakai <code class="inline">cd</code>, lalu jalanin <code class="inline">graphify update .</code> (0 token).</span>
+      </div>
+      <div class="step-pill">
+        <span class="step-num">LANGKAH 3 • KERJA DI CLAUDE</span>
+        <strong>Suruh Claude Baca Peta</strong>
+        <span>Kasih lokasi <code class="inline">graph.json</code> ke Claude biar dia cuma ngintip bagian yang perlu aja.</span>
+      </div>
+      <div class="step-pill">
+        <span class="step-num">LANGKAH 4 • GANTI CHAT</span>
+        <strong>Simpan Ingatan &rarr; Scan Ulang</strong>
+        <span>Save rangkuman chat jadi <code class="inline">progress.md</code>, jalanin <code class="inline">graphify update .</code>, lalu buka chat baru.</span>
+      </div>
+    </div>
+
+    <div class="card ps-card">
+      <div class="card-top">
+        <span>Contoh Nyata di PowerShell (Bikin Folder &rarr; Masuk Folder &rarr; Scan)</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><span class="c-comment"># 1. Bikin folder project baru (skip kalau foldernya udah ada)</span>
+<span class="c-cmd">New-Item</span> <span class="c-flag">-ItemType</span> Directory <span class="c-flag">-Force -Path</span> <span class="c-str">"C:\yolo26"</span>
+
+<span class="c-comment"># 2. Masuk ke FOLDERNYA (inget: alamat folder doang, jangan ditambahin nama file!)</span>
+<span class="c-cmd">cd</span> <span class="c-str">"C:\yolo26"</span>
+
+<span class="c-comment"># 3. Scan seluruh isi folder jadi peta (otomatis bikin folder graphify-out)</span>
+<span class="c-cmd">graphify</span> <span class="c-sub">update</span> <span class="c-flag">.</span></pre>
+      <div class="card-note"><strong>Cara pakai:</strong> Pastiin tulisan kiri layar PowerShell udah berubah jadi <code class="inline">PS C:\yolo26&gt;</code> sebelum ngetik <code class="inline">graphify update .</code>. Ulangi perintah nomor 3 setiap lo habis ngedit kode atau nambah file <code class="inline">progress.md</code>.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ALL POWERSHELL FEATURES -->
+  <section>
+    <div class="section-header">
+      <h2>2. Semua Fitur PowerShell &amp; Cara Pakainya</h2>
+      <span class="tag-ps">POWERSHELL • GRATIS 0 TOKEN</span>
+    </div>
+    <p class="desc">Semua perintah ini dijalankan di dalam folder project lo lewat PowerShell tanpa buka Claude.</p>
+
+    <div class="card ps-card">
+      <div class="card-top">
+        <span>A. Update Peta Project (<code class="inline">graphify update .</code>)</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><span class="c-cmd">graphify</span> <span class="c-sub">update</span> <span class="c-flag">.</span></pre>
+      <div class="card-note"><strong>Kapan dipakai:</strong> Pertama kali bikin peta project, ATAU tiap habis ngedit file kode / nyimpen catatan baru. Cuma file yang berubah aja yang di-scan ulang, jadi super cepet.</div>
+    </div>
+
+    <div class="card ps-card">
+      <div class="card-top">
+        <span>B. Kepoin Fungsi Kode &amp; Koneksinya (<code class="inline">graphify explain</code>)</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><span class="c-comment"># Liat penjelasan bagian kode ini + maksimal 20 sambungan utamanya</span>
+<span class="c-cmd">graphify</span> <span class="c-sub">explain</span> <span class="c-str">"nama_bagian_kode"</span>
+
+<span class="c-comment"># Liat SEMUA sambungannya tanpa dibatesin 20 doang</span>
+<span class="c-cmd">graphify</span> <span class="c-sub">explain</span> <span class="c-str">"nama_bagian_kode"</span> <span class="c-flag">--all</span></pre>
+      <div class="card-note"><strong>Cara pakai:</strong> Ganti <code class="inline">"nama_bagian_kode"</code> dengan nama fungsi atau file di project lo (contoh: <code class="inline">graphify explain "detect_frame"</code>). Berguna buat ngecek bagian kode ini nyambung ke mana aja.</div>
+    </div>
+
+    <div class="card ps-card">
+      <div class="card-top">
+        <span>C. Lacak Jalur Hubungan 2 Kode (<code class="inline">graphify path</code>)</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><span class="c-comment"># Cari jalur terpendek dari kode A ke kode B</span>
+<span class="c-cmd">graphify</span> <span class="c-sub">path</span> <span class="c-str">"kode_awal"</span> <span class="c-str">"kode_tujuan"</span>
+
+<span class="c-comment"># Lacak hubungan bolak-balik (bebas siapa yang mulai duluan)</span>
+<span class="c-cmd">graphify</span> <span class="c-sub">path</span> <span class="c-str">"kode_A"</span> <span class="c-str">"kode_B"</span> <span class="c-flag">--undirected</span></pre>
+      <div class="card-note"><strong>Cara pakai:</strong> Pakai saat lo bingung gimana data dari fungsi A bisa nyampe ke fungsi B. Contoh: <code class="inline">graphify path "load_model" "draw_box"</code>.</div>
+    </div>
+
+    <div class="card ps-card">
+      <div class="card-top">
+        <span>D. Download Repo GitHub Langsung (<code class="inline">graphify clone</code>)</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><span class="c-cmd">graphify</span> <span class="c-sub">clone</span> <span class="c-str">https://github.com/username/nama-repo.git</span></pre>
+      <div class="card-note"><strong>Cara pakai:</strong> Narik project orang lain dari GitHub langsung ke laptop lo biar siap di-scan pakai <code class="inline">graphify update .</code>.</div>
+    </div>
+
+    <div class="card ps-card">
+      <div class="card-top">
+        <span>E. Lihat Peta Visual di Browser (<code class="inline">graph.html</code>)</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><span class="c-comment"># Buka peta visual interaktif langsung di browser dari folder project lo</span>
+<span class="c-cmd">Start-Process</span> <span class="c-str">".\graphify-out\graph.html"</span></pre>
+      <div class="card-note"><strong>Cara baca:</strong> Titik paling gede = file/fungsi paling penting (pusat koneksi). Klik titiknya buat liat detail hubungan antar-kode.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CLAUDE DESKTOP PROMPTS -->
+  <section>
+    <div class="section-header">
+      <h2>3. Semua Prompt Claude Desktop</h2>
+      <span class="tag-claude">CLAUDE DESKTOP • GREY BLOCK</span>
+    </div>
+    <p class="desc">Paste teks abu-abu di bawah ini ke kotak chat <strong>Claude Desktop</strong> (pastiin status <code class="inline">graphify</code> di Settings udah <strong>Running</strong>).</p>
+
+    <div class="card claude-card">
+      <div class="card-top">
+        <span>A. Mulai Chat Baru / Tanya Alur Project</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre class="claude-pre">Gunakan tool graphify untuk membaca graph di:
+<span class="claude-placeholder">C:\yolo26\graphify-out\graph.json</span>
+
+Cari bagian yang berkaitan dengan <span class="claude-placeholder">[FITUR / ERROR YANG MAU DIURUS]</span>. Jelasin alurnya secara singkat pakai bahasa gampang, dan sebutin file serta baris kode mana aja yang perlu gue kasih ke lo.</pre>
+      <div class="card-note"><strong>Cara pakai:</strong> Ganti <code class="inline">C:\yolo26</code> sesuai alamat folder project lo. Claude bakal baca petanya dulu lewat tool lokal tanpa ngebakar kuota.</div>
+    </div>
+
+    <div class="card claude-card">
+      <div class="card-top">
+        <span>B. Cek Efek Samping Sebelum Ubah Kode</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre class="claude-pre">Gunakan tool graphify pada <span class="claude-placeholder">C:\yolo26\graphify-out\graph.json</span> buat ngecek bagian lain apa aja yang bakal ikut error atau kena efek kalau gue ubah <span class="claude-placeholder">[NAMA_FILE_ATAU_KODE]</span>. Jangan baca file mentah dulu sebelum ngecek hubungannya.</pre>
+      <div class="card-note"><strong>Cara pakai:</strong> Pakai sebelum ngedit fungsi penting biar lo tau file mana aja yang terhubung.</div>
+    </div>
+
+    <div class="card claude-card">
+      <div class="card-top">
+        <span>C. Simpan Ingatan Sebelum Tutup Chat Panjang</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre class="claude-pre">Rangkum semua hasil diskusi, alur logika, error yang udah beres, dan kode final dari chat ini ke format Markdown yang rapi biar bisa gue save jadi file lokal (progress.md) dan di-scan ulang sama graphify.</pre>
+      <div class="card-note"><strong>Cara pakai:</strong> Setelah Claude bales &rarr; klik Copy &rarr; paste ke Notepad &rarr; save jadi <code class="inline">progress.md</code> di dalam folder project &rarr; jalanin <code class="inline">graphify update .</code> di PowerShell.</div>
+    </div>
+
+    <div class="card claude-card">
+      <div class="card-top">
+        <span>D. Lanjutin Progres di Chat Baru (<code class="inline">+ New</code>)</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre class="claude-pre">Gunakan tool graphify untuk membaca graph di:
+<span class="claude-placeholder">C:\yolo26\graphify-out\graph.json</span>
+
+Cek catatan progres terakhir (progress.md) dan hubungan kode yang berkaitan dengan <span class="claude-placeholder">[BAGIAN YANG MAU DILANJUTIN]</span>. Rangkum singkat status terakhir kita, lalu langsung lanjut kerjain langkah berikutnya.</pre>
+      <div class="card-note"><strong>Cara pakai:</strong> Dipakai pas lo buka chat baru setelah nyimpen <code class="inline">progress.md</code> dari chat lama.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: TROUBLESHOOTING & RULES -->
+  <section>
+    <div class="section-header">
+      <h2>4. Troubleshooting &amp; Aturan Wajib</h2>
+    </div>
+
+    <div class="card ps-card">
+      <div class="card-top">
+        <span>Fix Error Umum di PowerShell</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><span class="c-comment"># 1. Kalau terlanjur salah scan di C:\Users\nama_user (hapus folder nyasarnya)</span>
+<span class="c-cmd">Remove-Item</span> <span class="c-str">"<span class="c-var">$env:USERPROFILE</span>\graphify-out"</span> <span class="c-flag">-Recurse -Force -ErrorAction</span> SilentlyContinue
+
+<span class="c-comment"># 2. Restart penuh Claude Desktop kalau status graphify berubah jadi Failed</span>
+<span class="c-cmd">Stop-Process</span> <span class="c-flag">-Name</span> <span class="c-str">"Claude"</span> <span class="c-flag">-Force -ErrorAction</span> SilentlyContinue; <span class="c-cmd">Start-Sleep</span> <span class="c-flag">-Seconds</span> 2; <span class="c-cmd">Start-Process</span> <span class="c-str">"<span class="c-var">$env:LOCALAPPDATA</span>\AnthropicClaude\claude.exe"</span></pre>
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule-box dont">
+        <h3>JANGAN DILAKUKAN</h3>
+        <ul>
+          <li>Jangan masukin nama file di belakang perintah <code class="inline">cd</code> (contoh salah: <code class="inline">cd "C:\yolo26\progress.md"</code>).</li>
+          <li>Jangan jalanin <code class="inline">graphify update .</code> sebelum masuk ke folder project lo.</li>
+          <li>Jangan upload file <code class="inline">graph.html</code> atau <code class="inline">graph.json</code> manual ke chat Claude (limit langsung habis).</li>
+        </ul>
+      </div>
+      <div class="rule-box do">
+        <h3>SELALU LAKUKAN</h3>
+        <ul>
+          <li>Pastikan alamat folder di kiri PowerShell udah bener sebelum <code class="inline">graphify update .</code>.</li>
+          <li>Jalanin <code class="inline">graphify update .</code> tiap habis ngoding atau habis save <code class="inline">progress.md</code>.</li>
+          <li>Biarkan Claude ngintip <code class="inline">graph.json</code> lewat tool lokal sebelum upload file <code class="inline">.py</code> yang diminta.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>credit: <strong>graphify powershell to claude desktop</strong></span>
+    <a href="https://github.com/Curreg/Cheatsheet-Graphify" target="_blank">github.com/Curreg/Cheatsheet-Graphify</a>
+  </footer>
+</div>
+<script>
+function copyCode(btn) {
+  const pre = btn.closest('.card').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    const orig = btn.innerText;
+    btn.innerText = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.innerText = orig;
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+</script>
+</body>
+</html>
