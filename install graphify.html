@@ -1,4 +1,48 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Install — Graphify + Claude Desktop</title><link rel="stylesheet" href="style.css"></head><body><div class="w">
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Install — Graphify + Claude Desktop</title><style>:root{--bg:#0d0d12;--sf:#15151d;--bd:#2a2a3a;--tx:#e6e6ee;--mu:#9494a8;--pu:#a855f7;--cy:#38bdf8;--gn:#4ade80;--rd:#f87171;--yl:#facc15;--gr:#1b1b1f;--grb:#47474f}
+@media(prefers-color-scheme:light){:root{--bg:#f6f6fa;--sf:#fff;--bd:#dcdce6;--tx:#1a1a24;--mu:#5d5d72;--pu:#7e22ce;--cy:#0369a1;--gn:#15803d;--rd:#b91c1c;--yl:#a16207;--gr:#f0f0f2;--grb:#b4b4bd}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.65 system-ui,"Segoe UI",sans-serif;padding:28px 18px 60px}
+.w{max-width:860px;margin:0 auto}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:16px;margin-bottom:26px;border-bottom:1px solid var(--bd)}
+nav b{font:600 12px monospace;color:var(--pu)}nav div{display:flex;gap:8px}
+nav a{font:13px monospace;padding:5px 12px;border:1px solid var(--bd);border-radius:6px;color:var(--mu);text-decoration:none}
+nav a.on,nav a:hover{color:var(--tx);border-color:var(--pu)}
+h1{font-size:26px;letter-spacing:-.02em;margin-bottom:6px}h2{font-size:19px}
+.sub,.d{color:var(--mu);font-size:14px}.d{margin:4px 0 12px}
+.key{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+.key span{font-size:12.5px;padding:6px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--sf)}
+.key .p{border-left:3px solid var(--pu)}.key .g{border-left:3px solid var(--grb)}.key .k{border-left:3px solid var(--gn)}.key .e{border-left:3px solid var(--rd)}
+section{margin:34px 0}
+.st{display:flex;gap:12px;align-items:center;margin-bottom:2px}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pu);color:#fff;font:700 14px/30px monospace;text-align:center}
+.code{border:1px solid var(--bd);border-left:4px solid var(--pu);border-radius:10px;background:var(--sf);margin:10px 0;overflow:hidden}
+.code.cl{background:var(--gr);border-color:var(--grb);border-left-color:#8a8a94}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font:700 11px monospace;color:var(--pu);border-bottom:1px solid var(--bd)}
+.cl .ch{color:var(--mu)}
+.ch button{font:11.5px monospace;background:transparent;color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:3px 10px;cursor:pointer}
+.ch button:hover{border-color:var(--pu)}
+pre{padding:12px 14px;overflow-x:auto;font:13px/1.6 Consolas,"JetBrains Mono",monospace}
+.cl pre{white-space:pre-wrap;word-break:break-word}
+.pp,mark{background:rgba(250,204,21,.18);color:var(--yl);padding:0 4px;border-radius:4px;font-weight:600}
+.ok,.warn{border-radius:8px;padding:9px 13px;font-size:13.5px;margin:8px 0}
+.ok{background:rgba(74,222,128,.09);border:1px solid rgba(74,222,128,.35)}.ok::before{content:"✓ Cek berhasil: ";color:var(--gn);font-weight:700}
+.warn{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.35)}.warn::before{content:"⚠ ";color:var(--rd)}
+details{border:1px dashed var(--bd);border-radius:10px;margin:10px 0;background:var(--sf)}
+details>summary{cursor:pointer;padding:9px 14px;font-size:13.5px;color:var(--rd);font-weight:600}
+details[open]>summary{border-bottom:1px dashed var(--bd)}
+details .in{padding:4px 14px 12px}
+details details{margin:10px 0}details details>summary{color:var(--tx);font-weight:500}
+.fix{font-size:13.5px;margin:6px 0}.fix b{color:var(--cy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px;font-size:13.5px}
+.box.no{border-top:3px solid var(--rd)}.box.yes{border-top:3px solid var(--gn)}
+.box h3{font:700 13px monospace;margin-bottom:8px}.no h3{color:var(--rd)}.yes h3{color:var(--gn)}
+.box li{margin:0 0 6px 16px;color:var(--mu)}
+input#pp{width:100%;margin-top:6px;padding:9px 12px;border-radius:8px;border:1px solid var(--pu);background:var(--sf);color:var(--tx);font:14px Consolas,monospace}
+code{font:12.5px monospace;background:rgba(127,127,127,.18);padding:1px 5px;border-radius:4px}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--bd);font:12.5px monospace;color:var(--mu);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer a{color:var(--pu)}
+</style></head><body><div class="w">
 <nav><b>graphify × claude desktop</b><div><a class="on" href="install.html">1. Install</a><a href="panduan.html">2. Panduan Pakai</a></div></nav>
 <h1>Install Graphify ke Claude Desktop (Windows)</h1>
 <p class="sub">Buka <b>Windows PowerShell biasa</b> (bukan ISE, bukan Administrator), jalanin Step 1–5 berurutan. Tiap step ada tanda <b>Cek berhasil</b> dan kotak <b>"Kena error?"</b> yg bisa diklik.</p>
@@ -75,4 +119,9 @@ uv tool list
 $PSVersionTable.PSVersion; [Environment]::OSVersion.VersionString</pre></div>
 <div class="code"><pre>uv cache clean</pre></div>
 <p class="d">Lanjut ke <a href="panduan.html" style="color:var(--pu)"><b>2. Panduan Pakai →</b></a></p></section>
-<footer><span>graphify × claude desktop</span><a href="https://github.com/Curreg/Cheatsheet-Graphify">github.com/Curreg/Cheatsheet-Graphify</a></footer></div><script src="app.js"></script></body></html>
+<footer><span>graphify × claude desktop</span><a href="https://github.com/Curreg/Cheatsheet-Graphify">github.com/Curreg/Cheatsheet-Graphify</a></footer></div><script>document.querySelectorAll('.code').forEach(c=>{const h=document.createElement('div');h.className='ch';h.innerHTML='<span>'+(c.dataset.t||'POWERSHELL')+'</span><button type="button">Copy</button>';c.prepend(h);h.lastChild.onclick=e=>{navigator.clipboard.writeText(c.querySelector('pre').innerText.trim()).then(()=>{e.target.textContent='Copied!';setTimeout(()=>e.target.textContent='Copy',1400)})}});
+const pi=document.getElementById('pp');if(pi)pi.oninput=()=>{const v=pi.value.trim().replace(/[\\\/]+$/,'')||'C:\\yolo26';document.querySelectorAll('.pp').forEach(s=>s.textContent=v)};
+
+/* htmlpreview.github.io cuma load 1 file: link antar-halaman diarahin ke URL preview-nya */
+if(location.hostname==='htmlpreview.github.io'){document.querySelectorAll('a[href$=".html"]').forEach(a=>{a.href='https://htmlpreview.github.io/?https://github.com/Curreg/Graphify-Windows-powershell-to-claude-desktop/blob/main/'+a.getAttribute('href')})}
+</script></body></html>
