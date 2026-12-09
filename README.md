@@ -9,7 +9,7 @@
 [![Python](https://img.shields.io/badge/Python-3.12%20(via%20uv)-3776AB?style=flat-square&logo=python&logoColor=white)](https://github.com/astral-sh/uv)
 [![License](https://img.shields.io/badge/License-MIT-4ADE80?style=flat-square)](LICENSE)
 
-[1. Panduan Install (`install.html`)](https://htmlpreview.github.io/?https://github.com/Curreg/Graphify-Windows-powershell-to-claude-desktop/blob/main/install%20graphify.html) • [2. Panduan Pakai (`panduan.html`)](https://htmlpreview.github.io/?https://github.com/Curreg/Graphify-Windows-powershell-to-claude-desktop/blob/main/panduan.html)
+[1. Install Graphify (`install graphify.html`)](https://htmlpreview.github.io/?https://github.com/Curreg/Graphify-Windows-powershell-to-claude-desktop/blob/main/install%20graphify.html) • [2. Panduan Pakai (`panduan.html`)](https://htmlpreview.github.io/?https://github.com/Curreg/Graphify-Windows-powershell-to-claude-desktop/blob/main/panduan.html)
 
 </div>
 
