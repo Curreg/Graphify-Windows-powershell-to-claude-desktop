@@ -38,28 +38,31 @@ Alih-alih mengunggah seluruh folder kode atau mengulang riwayat chat yang panjan
 
 ## Gambaran Tahapan Instalasi (`install.html`)
 
-Berikut ringkasan visual dari 5 tahapan setup yang ada di dalam `install.html` beserta indikator keberhasilannya di layar:
+Ringkasan 5 tahapan setup beserta indikator keberhasilannya. Jalankan di **Windows PowerShell biasa** (bukan ISE, bukan Administrator), urut dari Step 1.
 
-| Step | Perintah Utama di PowerShell | Gambaran Output / Indikator Berhasil |
-| :--- | :--- | :--- |
-| **1. Python Engine** | `python -m pip install uv` <br> `python -m uv python install 3.12` | Mengunduh runtime Python 3.12 terisolasi tanpa error merah. |
-| **2. Graphify + MCP** | `python -m uv tool install --force --python 3.12 --with mcp https://github.com/safishamsi/graphify/archive/HEAD.zip` | Muncul teks hijau: <br> `Installed 2 executables: graphify, graphify-mcp` |
-| **3. Claude Desktop** | `winget install Anthropic.Claude` | Aplikasi Claude Desktop terpasang & bebas dari error Microsoft Store `0x800706D9`. |
-| **4. Koneksi MCP** | Script tulis `claude_desktop_config.json` + restart `claude.exe` | Di Claude Desktop (`Settings > Desktop app > Extensions`), muncul **`graphify`** dengan badge hijau **`Running`**. |
-| **5. Bersih Cache** | `python -m pip cache purge` | Menghapus sisa file unduhan installer yang tidak terpakai. |
+| Step | Perintah Utama di PowerShell | Indikator Berhasil |
+|---|---|---|
+| **1. Install `uv`** | `irm https://astral.sh/uv/install.ps1 \| iex` (dibungkus `powershell -ExecutionPolicy ByPass -c`) | Setelah PowerShell dibuka ulang, `uv --version` menampilkan versi. `uv` otomatis mengunduh Python 3.12, jadi Python manual tidak diperlukan. |
+| **2. Graphify + MCP** | `uv tool install --python 3.12 --force "graphifyy[mcp]"` lalu `uv tool update-shell` | `graphify --help` menampilkan daftar command dan `Get-Command graphify-mcp` menampilkan path `graphify-mcp.exe`. Nama package memakai **dua huruf y** (`graphifyy`). |
+| **3. Claude Desktop** | `winget install --id Anthropic.Claude -e` | Claude muncul di Start Menu dan bisa login. Lewati step ini jika sudah terpasang. |
+| **4. Koneksi MCP** | Script PowerShell yang **menggabungkan** entry `graphify` ke `claude_desktop_config.json` (backup `.bak` otomatis), lalu restart Claude lewat **system tray → Quit** | Di Claude Desktop (`Settings > Developer > Local MCP servers`), `graphify` tampil dengan status **running**. |
+| **5. Diagnostik & Cache** *(opsional)* | Blok diagnostik (`uv --version`, `uv tool list`, dll.) dan `uv cache clean` | Output diagnostik bisa dikirim saat meminta bantuan. Cache unduhan bersih. |
 
 ---
 
-## Ringkasan Fitur & Pemisahan Perintah
+## Ringkasan Fitur & Pemisahan Perintah (`panduan.html`)
 
-Di dalam file HTML, seluruh perintah dibagi menjadi dua warna agar tidak tertukar saat digunakan:
+Seluruh perintah dibagi menjadi dua warna agar tidak tertukar saat digunakan. Alamat folder project cukup diketik sekali di kolom atas halaman, lalu semua perintah dan prompt ikut menyesuaikan.
 
-### 1. Blok Berwarna — Windows PowerShell (0 Token)
-* **`graphify update .`** : Memindai folder project pertama kali atau memperbarui peta setelah ada perubahan file `.py` / `progress.md`.
-* **`graphify explain "<nama_kode>"`** : Menampilkan fungsi bagian kode tertentu beserta 20 koneksi utamanya (tambah `--all` untuk melihat semua).
-* **`graphify path "<kode_A>" "<kode_B>"`** : Melacak jalur hubungan terpendek antar dua bagian kode (tambah `--undirected` untuk arah bolak-balik).
-* **`graphify clone <url_repo>`** : Mengunduh repo GitHub ke folder lokal agar langsung siap dipetakan.
-* **`Start-Process .\graphify-out\graph.html`** : Membuka peta visual interaktif project langsung di browser.
+### 1. Blok Ungu: Windows PowerShell (0 Token)
+
+Dijalankan di dalam folder project:
+
+- `graphify update .` : Memindai folder project pertama kali, atau memperbarui peta setelah ada perubahan file kode. Hanya file yang berubah yang diproses ulang.
+- `graphify explain "<nama_kode>"` : Menampilkan penjelasan bagian kode tertentu beserta 20 koneksi utamanya (tambah `--all` untuk melihat semua).
+- `graphify path "<kode_A>" "<kode_B>"` : Melacak jalur hubungan terpendek antar dua bagian kode (tambah `--undirected` untuk arah bolak-balik).
+- `graphify clone <url_repo>` : Mengunduh repo GitHub ke folder lokal agar siap dipetakan.
+- `Start-Process .\graphify-out\graph.html` : Membuka peta visual interaktif di browser, jika file `graph.html` tersedia.
 
 ### 2. Blok Abu-Abu (Grey) — Prompt Claude Desktop
 * **Cek Arsitektur Awal** : Mengarahkan Claude membaca `graph.json` sebelum meminta file kode spesifik.
