@@ -32,7 +32,7 @@ Gunakan tautan cepat di bawah untuk membuka langsung tampilan interaktif (lengka
 
 Alih-alih mengunggah seluruh folder kode atau mengulang riwayat chat yang panjang (yang cepat menghabiskan limit pesan Claude Free Plan), `graphify` memetakan struktur folder lokal menjadi node dan relasi ringan:
 
-<img width="2752" height="1536" alt="Gemini_Generated_Image_aox195aox195aox1" src="https://github.com/user-attachments/assets/ffd09196-55ec-49bb-8a9b-3fc6f5756ec5" />
+<img width="1678" height="937" alt="Gambaran Arsitektur Graphify   Claude" src="https://github.com/user-attachments/assets/c42905cf-2bab-451c-93ca-df313d74171e" />
 
 ---
 
