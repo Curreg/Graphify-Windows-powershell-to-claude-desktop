@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Install — Graphify + Claude Desktop</title><link rel="stylesheet" href="style.css"></head><body><div class="w">
+<nav><b>graphify × claude desktop</b><div><a class="on" href="install.html">1. Install</a><a href="panduan.html">2. Panduan Pakai</a></div></nav>
+<h1>Install Graphify ke Claude Desktop (Windows)</h1>
+<p class="sub">Buka <b>Windows PowerShell biasa</b> (bukan ISE, bukan Administrator), jalanin Step 1–5 berurutan. Tiap step ada tanda <b>Cek berhasil</b> dan kotak <b>"Kena error?"</b> yg bisa diklik.</p>
+<div class="key"><span class="p">Blok ungu = ketik di PowerShell</span><span class="g">Blok abu = paste ke chat Claude</span><span class="k">Hijau = tanda berhasil</span><span class="e">Merah putus-putus = klik klo error</span></div>
+
+<section><div class="st"><span class="n">1</span><h2>Install uv</h2></div>
+<p class="d">uv = installer Python modern. Dia otomatis download Python 3.12 sendiri, jadi lo gak perlu install Python manual.</p>
+<div class="code"><pre>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</pre></div>
+<div class="warn">Setelah selesai, <b>tutup PowerShell lalu buka lagi</b>. Tanpa ini, perintah <code>uv</code> belum dikenali.</div>
+<div class="code"><pre>uv --version</pre></div><div class="ok">Muncul teks seperti <code>uv 0.x.x</code>.</div>
+<details><summary>Kena error di Step 1? Klik di sini</summary><div class="in">
+<details><summary><code>uv : The term 'uv' is not recognized</code></summary><div class="in"><p class="fix"><b>Sebab:</b> PowerShell belum refresh PATH. Tutup-buka dulu. Klo masih, tambah manual (sementara):</p><div class="code"><pre>$env:Path += ";$env:USERPROFILE\.local\bin"
+uv --version</pre></div></div></details>
+<details><summary>Download diblok / error SSL / <code>irm</code> gagal</summary><div class="in"><p class="fix"><b>Fix:</b> pakai winget sbg gantinya, lalu buka ulang PowerShell.</p><div class="code"><pre>winget install --id=astral-sh.uv -e</pre></div></div></details>
+<details><summary><code>running scripts is disabled on this system</code></summary><div class="in"><p class="fix"><b>Fix:</b> perintah di atas udah pakai <code>-ExecutionPolicy ByPass</code>. Pastiin lo copy persis dri awal (<code>powershell -ExecutionPolicy ...</code>), jangan cuma bagian <code>irm ...</code>.</p></div></details>
+</div></details></section>
+
+<section><div class="st"><span class="n">2</span><h2>Install Graphify + modul MCP</h2></div>
+<p class="d">Nama package di PyPI itu <code>graphifyy</code> (huruf <b>y dua</b>). <code>[mcp]</code> wajib biar <code>graphify-mcp</code> (jembatan ke Claude Desktop) ikut kepasang.</p>
+<div class="code"><pre>uv tool install --python 3.12 --force "graphifyy[mcp]"
+uv tool update-shell</pre></div>
+<div class="warn">Tutup &amp; buka lagi PowerShell setelah ini.</div>
+<div class="code"><pre>graphify --help
+Get-Command graphify-mcp</pre></div><div class="ok"><code>graphify --help</code> nampilin daftar command, dan <code>Get-Command</code> nampilin path <code>graphify-mcp.exe</code> (tanpa teks merah).</div>
+<details><summary>Kena error di Step 2? Klik di sini</summary><div class="in">
+<details><summary><code>graphify is not recognized</code> / <code>graphify-mcp</code> gak ketemu</summary><div class="in"><p class="fix"><b>Fix:</b> cek lokasi bin uv, pastiin ada di PATH, lalu buka ulang PowerShell.</p><div class="code"><pre>uv tool list
+uv tool dir --bin
+uv tool update-shell</pre></div></div></details>
+<details><summary>Gagal build / error compile (graspologic, numpy, dll)</summary><div class="in"><p class="fix"><b>Sebab:</b> uv kepilih Python versi terlalu baru. <b>Fix:</b> pastiin flag <code>--python 3.12</code> ikut (jangan dihapus), lalu ulang. Klo masih, bersihin cache:</p><div class="code"><pre>uv cache clean
+uv tool install --python 3.12 --force "graphifyy[mcp]"</pre></div></div></details>
+<details><summary><code>graphify-mcp</code> ada tapi nanti Failed di Claude (ImportError mcp)</summary><div class="in"><p class="fix"><b>Fix:</b> install ulang dgn cara alternatif.</p><div class="code"><pre>uv tool install --python 3.12 --force --with mcp graphifyy</pre></div></div></details>
+<details><summary>Timeout / koneksi kantor-kampus (proxy)</summary><div class="in"><p class="fix"><b>Fix:</b> ganti jaringan (hotspot HP) atau set proxy dulu: <code>$env:HTTPS_PROXY="http://host:port"</code> lalu ulang Step 2.</p></div></details>
+</div></details></section>
+
+<section><div class="st"><span class="n">3</span><h2>Install Claude Desktop</h2></div>
+<p class="d">Skip klo udah terpasang &amp; login.</p>
+<div class="code"><pre>winget install --id Anthropic.Claude -e --accept-source-agreements --accept-package-agreements</pre></div>
+<div class="ok">Claude muncul di Start Menu. Buka, login, lalu <b>tutup lagi</b>.</div>
+<details><summary>Kena error di Step 3? Klik di sini</summary><div class="in">
+<details><summary><code>winget is not recognized</code></summary><div class="in"><p class="fix"><b>Fix:</b> update "App Installer" di Microsoft Store, atau skip winget dan download installer langsung dri <code>claude.ai/download</code>.</p></div></details>
+<details><summary>Error <code>0x800706D9</code></summary><div class="in"><p class="fix"><b>Sebab umum:</b> service Windows Firewall mati. <b>Fix:</b> buka PowerShell <i>as Administrator</i>:</p><div class="code"><pre>Set-Service mpssvc -StartupType Automatic
+Start-Service mpssvc</pre></div><p class="fix">Lalu ulang winget. Klo masih, pakai installer manual dri <code>claude.ai/download</code>.</p></div></details>
+</div></details></section>
+
+<section><div class="st"><span class="n">4</span><h2>Daftarin Graphify ke Claude Desktop</h2></div>
+<p class="d">Script ini <b>gak menimpa</b> config lo: dia backup dulu (<code>.bak</code>), nambahin entry <code>graphify</code> ke config yg udah ada, dan otomatis cari lokasi config yg bener (versi biasa / versi Store).</p>
+<div class="code"><pre>$exe = (Get-Command graphify-mcp -ErrorAction Stop).Source
+$c = @("$env:APPDATA\Claude")
+$c += Get-ChildItem "$env:LOCALAPPDATA\Packages" -Directory -Filter "Claude_*" -ErrorAction SilentlyContinue | ForEach-Object { "$($_.FullName)\LocalCache\Roaming\Claude" }
+$dir = $c | Where-Object { Test-Path $_ } | Select-Object -Last 1
+if (-not $dir) { $dir = $c[0]; New-Item -ItemType Directory -Force $dir | Out-Null }
+$f = Join-Path $dir "claude_desktop_config.json"
+$cfg = $null
+if (Test-Path $f) { Copy-Item $f "$f.bak" -Force; $cfg = Get-Content $f -Raw | ConvertFrom-Json }
+if (-not $cfg) { $cfg = [pscustomobject]@{} }
+if (-not $cfg.mcpServers) { $cfg | Add-Member -NotePropertyName mcpServers -NotePropertyValue ([pscustomobject]@{}) -Force }
+$cfg.mcpServers | Add-Member -NotePropertyName graphify -NotePropertyValue ([pscustomobject]@{ command = $exe }) -Force
+[IO.File]::WriteAllText($f, ($cfg | ConvertTo-Json -Depth 10), (New-Object Text.UTF8Encoding $false))
+"Config ditulis ke: $f"</pre></div>
+<p class="d"><b>Restart Claude Desktop dgn bener:</b> klik kanan ikon Claude di system tray (pojok kanan bawah) → <b>Quit</b>, lalu buka lagi dri Start Menu. Klik tombol X di jendela saja <u>belum</u> menutup aplikasinya.</p>
+<div class="ok">Claude → <b>Settings → Developer → Local MCP servers</b>: ada <code>graphify</code> dgn status <b>running</b>.</div>
+<details><summary>Kena error di Step 4? Klik di sini</summary><div class="in">
+<details><summary>Status <code>graphify</code> = failed / gak muncul sama sekali</summary><div class="in"><p class="fix"><b>1.</b> Baca log-nya:</p><div class="code"><pre>Get-ChildItem "$env:APPDATA\Claude\logs" -Filter "*graphify*" | ForEach-Object { Get-Content $_.FullName -Tail 30 }</pre></div><p class="fix"><b>2.</b> Gak ada log di situ? Buka config lewat Claude: Settings → Developer → <b>Edit Config</b>. Itu lokasi file yg dipakai aplikasi lo; cek apakah <code>graphify</code> ada di dalamnya. Klo path-nya beda dgn output script, copy isinya ke file itu.</p></div></details>
+<details><summary>Claude gak mau kebuka / config error setelah script</summary><div class="in"><p class="fix"><b>Fix:</b> balikin backup. Ganti <code>$f</code> dgn path yg dicetak script tadi:</p><div class="code"><pre>Copy-Item "$f.bak" $f -Force</pre></div></div></details>
+<details><summary><code>Cannot find command graphify-mcp</code></summary><div class="in"><p class="fix">Step 2 belum beres atau PowerShell belum dibuka ulang. Ulang cek <code>Get-Command graphify-mcp</code>.</p></div></details>
+<details><summary>Menu Developer gak ada</summary><div class="in"><p class="fix">Update Claude Desktop ke versi terbaru (<code>winget upgrade Anthropic.Claude</code>), lalu restart penuh lewat tray.</p></div></details>
+</div></details></section>
+
+<section><div class="st"><span class="n">5</span><h2>Diagnostik &amp; bersihin cache (opsional)</h2></div>
+<p class="d">Klo masih nyangkut dan mau tanya orang, jalanin ini lalu kirim hasilnya (tanpa info pribadi apa pun selain nama folder).</p>
+<div class="code"><pre>uv --version; graphify --help | Select-Object -First 3
+Get-Command graphify, graphify-mcp | Format-Table Name, Source
+uv tool list
+$PSVersionTable.PSVersion; [Environment]::OSVersion.VersionString</pre></div>
+<div class="code"><pre>uv cache clean</pre></div>
+<p class="d">Lanjut ke <a href="panduan.html" style="color:var(--pu)"><b>2. Panduan Pakai →</b></a></p></section>
+<footer><span>graphify × claude desktop</span><a href="https://github.com/Curreg/Cheatsheet-Graphify">github.com/Curreg/Cheatsheet-Graphify</a></footer></div><script src="app.js"></script></body></html>
