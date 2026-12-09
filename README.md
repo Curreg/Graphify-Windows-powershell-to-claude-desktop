@@ -21,7 +21,7 @@ Gunakan tautan cepat di bawah untuk membuka langsung tampilan interaktif (lengka
 
 | File Panduan | Kegunaan | Preview Langsung di Browser | Direct Download (Klik Kanan > Save As) |
 | :--- | :--- | :--- | :--- |
-| **`install.html`** | Setup dari nol (`uv`, Python 3.12, `graphify-mcp`, Claude Desktop) | [Buka `install.html`](https://htmlpreview.github.io/?https://github.com/Curreg/Graphify-Windows-powershell-to-claude-desktop/blob/main/install.html) | [Download `install.html`](https://raw.githubusercontent.com/Curreg/Graphify-Windows-powershell-to-claude-desktop/main/install.html) |
+| **`install.html`** | Setup dari nol (`uv`, Python 3.12, `graphify-mcp`, Claude Desktop) | [Buka `install.html`](https://htmlpreview.github.io/?https://github.com/Curreg/Graphify-Windows-powershell-to-claude-desktop/blob/main/install%20graphify.html) | [Download `install.html`](https://raw.githubusercontent.com/Curreg/Graphify-Windows-powershell-to-claude-desktop/blob/main/install%20graphify.html) |
 | **`panduan.html`** | Alur kerja harian, semua perintah PowerShell, prompt Claude & fix error | [Buka `panduan.html`](https://htmlpreview.github.io/?https://github.com/Curreg/Graphify-Windows-powershell-to-claude-desktop/blob/main/panduan.html) | [Download `panduan.html`](https://raw.githubusercontent.com/Curreg/Graphify-Windows-powershell-to-claude-desktop/main/panduan.html) |
 
 > **Tips:** Jika GitHub Pages di repo ini sudah diaktifkan (`Settings > Pages`), kedua halaman juga bisa diakses langsung lewat `https://curreg.github.io/Cheatsheet-Graphify/install.html` dan `https://curreg.github.io/Cheatsheet-Graphify/panduan.html`.
